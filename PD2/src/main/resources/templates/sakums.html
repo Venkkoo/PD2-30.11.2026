@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Sākums</title>
+</head>
+<body>
+<h3>Sākums (4 ciparu kods!!!)</h3>
+
+<form th:action="@{/sakums}" method="post">
+    <button type="submit">sākt</button>
+</form>
+
+
+
+<div th:if="${result != null}" class="result-container">
+    <h3 th:text="${result}"></h3>
+    <a th:href="@{/istaba}"><button type="button"></button></a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pārbaude</title>
+</head>
+<body>
+<h2>Pārbaude</h2>
+
+<h3>Vai jums patīk spēle?</h3>
+<form th:action="@{/spelePatik}" method="post">
+    <button type="submit" name="spelePatik" value="yes">yes</button>
+    <button type="submit" name="spelePatik" value="no">no</button>
+</form>
+
+
+<!-- Parādīt atbildi no servera -->
+<div th:if="${result != null}">
+    <h3 th:text="${result}"></h3>
+    <a th:href="@{/istaba}"><button type="button">Pirmais cipars ir 3</button></a>
+</div>
+
+<div th:if="${error != null}">
+    <h3 th:text="${error}"></h3>
+</div>
+
+
+
+
+</body>
+</html>

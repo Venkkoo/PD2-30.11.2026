@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Istaba</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: url('/images/istaba.jpg') center / cover no-repeat;
+        }
+
+        .durvis {
+            position: absolute;
+            left: 40%;
+            top: 30%;
+            width: 8%;
+            height: 30%;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        .kods {
+            position: absolute;
+            left: 40%;
+            top: 47%;
+            width: 10%;
+        }
+
+        .gulta {
+            position: absolute;
+            left: 60%;
+            top: 50%;
+            width: 20%;
+            height: 20%;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+           .lampa {
+            position: absolute;
+            left: 57%;
+            top: 45%;
+            width: 3%;
+            height: 7%;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+          .televizors {
+            position: absolute;
+            left: 3%;
+            top: 38%;
+            width: 8%;
+            height: 15%;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        .skapis {
+            position: absolute;
+            left: 17%;
+            top: 35%;
+            width: 14%;
+            height: 25%;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        .result-container {
+            position: absolute;
+            left: 5%;
+            top: 5%;
+            background: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:if="${prieksmeti != null}" class="result-container">
+    <h3 th:text="${prieksmeti}"></h3>
+    <p th:if="${apraksts != null}" th:text="${apraksts}"></p>
+</div>
+
+<form th:action="@{/istaba/gulta}" method="post">
+    <button class="gulta" type="submit"></button>
+</form>
+
+<form th:action="@{/istaba/televizors}" method="post">
+    <button class="televizors" type="submit"></button>
+</form>
+
+<form th:action="@{/istaba/skapis}" method="post">
+    <button class="skapis" type="submit"></button>
+</form>
+
+<form th:action="@{/istaba/lampa}" method="post">
+    <button class="lampa" type="submit"></button>
+</form>
+
+<form th:action="@{/istaba/durvis}" method="post">
+    <input class="kods" type="text" name="password" placeholder="kods" required>
+</form>
+
+</body>
+</html>

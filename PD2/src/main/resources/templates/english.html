@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>English</title>
+</head>
+<body>
+<h3>Uzkarstiet vārdu "bērzs" angliski (rakstiet ar maziem burtiem!!!)</h3>
+
+<form th:action="@{/english}" method="post">
+<input type="text" name="berzs" placeholder="tulkojums" required>
+<button type="submit">submit</button>
+</form>
+
+<ul th:if="${errors != null}">
+    <li th:each="error : ${errors}" th:text="${error}"></li>
+</ul>
+
+
+
+<div th:if="${result != null}" class="result-container">
+    <h3 th:text="${result}"></h3>
+    <a th:href="@{/istaba}"><button type="button">Trešais cipars ir 1</button></a>
+    <img th:src="@{/images/smile.jpg}" alt="smile">
+</div>
+
+</body>
+</html>
